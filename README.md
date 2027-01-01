@@ -1,49 +1,45 @@
 # ASCEND — Habit System
 
-Aplikasi habit tracker bergaya RPG, dibuat sebagai Progressive Web App (PWA) yang bisa dipasang di layar utama HP.
+ASCEND is an RPG-inspired habit tracker built as an installable Progressive Web App (PWA). The interface is in English.
 
-## Isi aplikasi
+## Features
 
-- **Home:** profil, total XP, rank, jadwal 24 jam, checklist habit, progres goal angka, dan preview to-do besok.
-- **Habit:** tambah/edit/hapus habit, pilih ikon dan warna, pilih hari, jam pengingat, lokasi, keterangan, goal checklist/angka, satuan, dan reward XP.
-- **To-do:** tambah/edit/hapus pengingat dengan judul, keterangan, tanggal, dan jam; status selesai bisa dicentang.
-- **Progress:** streak, waktu sejak habit dibuat, jumlah penyelesaian, missed days, konsistensi, serta heatmap 30/90/365 hari.
-- **XP & rank:** XP diberikan saat goal habit tercapai. Terdapat 60 jenjang rank.
-- **Penyimpanan lokal:** IndexedDB dengan fallback localStorage. Data tetap ada ketika halaman ditutup atau perangkat direstart, selama data situs/browser tidak dihapus.
-- **Backup/restore:** ekspor dan impor file JSON dari menu Pengaturan.
-- **Offline:** service worker menyimpan app shell setelah aplikasi pertama kali dibuka melalui HTTPS/localhost.
+- **Home:** player profile, total XP, rank, hourly daily schedule, habit checklists, and tomorrow’s to-do preview.
+- **Habits:** create, edit, and delete habits; choose an icon, color, weekdays, reminder time, location, description, and XP reward. Every habit uses a simple completion checklist.
+- **To-do:** create, edit, and delete reminders with a title, description, date, and optional time.
+- **Progress:** current streak, time since started, completions, missed days, consistency, and 30/90/365-day heatmaps.
+- **XP & ranks:** earn XP when a habit is checked as complete. The app includes 60 rank steps.
+- **Local storage:** IndexedDB with a localStorage fallback. Data stays on the device unless browser/site data is cleared.
+- **Backup & restore:** export and import a JSON backup from Settings.
+- **Offline:** the service worker caches the app shell after the first visit over HTTPS or localhost.
 
-## Menjalankan di komputer
+## Run locally
 
-Cara paling gampang adalah menjalankan server lokal dari folder ini:
+From this folder, run:
 
 ```bash
 python -m http.server 8000
 ```
 
-Buka `http://localhost:8000` di browser. Service worker aktif di localhost.
+Then open `http://localhost:8000`.
 
-## Membuatnya bisa dipasang di HP dan dibuka offline
+## Publish with GitHub Pages
 
-PWA perlu disajikan melalui **HTTPS** (atau localhost untuk pengembangan). Jangan membuka `index.html` langsung dari file manager bila ingin fitur instalasi/offline PWA.
+1. Create a GitHub repository.
+2. Upload **all files inside this folder** to the repository root (do not upload only the ZIP).
+3. Open **Settings → Pages**.
+4. Select **Deploy from a branch**, choose the `main` branch and `/ (root)`, then save.
+5. Open the generated HTTPS URL on your phone.
+6. Android: in Chrome, choose **Install app** or **Add to Home screen**. iPhone: in Safari, choose **Share → Add to Home Screen**.
 
-Pilihan hosting gratis:
+## Important data notes
 
-1. Buat repository GitHub baru.
-2. Upload semua file di folder ini ke root repository.
-3. Buka **Settings → Pages**.
-4. Pilih deploy dari branch utama dan folder `/ (root)`, lalu simpan.
-5. Buka URL HTTPS GitHub Pages yang diberikan dari HP dan tunggu sampai halaman pertama selesai dimuat.
+- Data is stored locally in each browser/device. It does not automatically sync between PC and phone. Use **Export Backup** and **Import Backup** to move data.
+- Clearing browser/site storage, deleting the browser profile, or resetting the device can remove local data. Export backups regularly.
+- Web reminders are checked only while the app is open. The browser/OS does not guarantee timely reminders after the app is fully closed.
+- Keep `index.html`, `app.js`, `styles.css`, `sw.js`, the manifest, and icon files together in the repository root.
 
-Di Android (Chrome): buka URL → menu ⋮ → **Install app** atau **Add to Home screen**.
 
-Di iPhone (Safari): buka URL → tombol Share → **Add to Home Screen**.
+## Latest update — Checklist-only habits
 
-Setelah itu ASCEND muncul seperti aplikasi biasa. Buka sekali saat online supaya aset tersimpan untuk pemakaian offline.
-
-## Catatan penting tentang data dan pengingat
-
-- Data disimpan secara lokal di browser/perangkat ini. Data **tidak otomatis tersinkron ke perangkat lain**.
-- Data situs bisa hilang bila pengguna menghapus data browser/site storage, menghapus profil browser, atau melakukan reset perangkat. Karena itu, gunakan **Export Backup** secara berkala dan simpan file JSON di tempat aman.
-- Pengingat notifikasi web yang tersedia di versi ini hanya diperiksa saat aplikasi sedang terbuka. Browser/OS tidak menjamin notifikasi tepat waktu ketika aplikasi benar-benar ditutup. Untuk alarm latar belakang yang konsisten dibutuhkan layanan push/backend atau aplikasi native.
-- Jika aplikasi di-host pada subfolder, pertahankan semua file dalam folder yang sama agar path relatif tetap benar.
+Numeric Target has been removed from the habit system. Every habit is completed with a checkbox and awards its XP reward when checked. The habit form no longer asks for a goal type or numeric value. Legacy numeric habits are automatically migrated to checklist habits while existing completion logs and earned XP are retained. The service worker cache version is bumped so installed phones can fetch the updated app.
